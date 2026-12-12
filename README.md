@@ -1,40 +1,80 @@
-# Grimoire · Personalized Recipe Finder
+# Recipe Finder
 
-**[Open the live demo](https://omushani.github.io/Grimoire/)** · [Demo source](docs/) · [React client](src/) · [Express API](server/)
+A modern web application for discovering and saving recipes using the Edamam API.
 
-Search by ingredients, narrow the results by cuisine and cooking time, and adjust quantities for the number of people eating.
+## Features
 
-## Try it in a minute
+- User authentication (login/register)
+- Recipe search with filters
+- Save favorite recipes
+- View recipe details
+- Filter by cuisine type, cooking time, and allergens
+- Responsive design
+- Modern UI with Material-UI
 
-1. Search for **paneer** and open Smoky Paneer Tikka.
-2. Increase the serving count from two to three. The paneer quantity changes from 250 g to 375 g.
-3. Tick off ingredients as you cook, or save the recipe with the heart and find it under **Saved**.
+## Prerequisites
 
-## Two ways to run Grimoire
+- Node.js (v14 or higher)
+- MongoDB
+- Edamam API credentials
 
-| | Public demo | Full-stack development app |
-| --- | --- | --- |
-| Interface | HTML, CSS and JavaScript | React and Material UI |
-| Recipes | Nine bundled recipes across five cuisines | Spoonacular client and a separate Edamam search route |
-| Favourites | Browser local storage | Express and MongoDB with JWT authentication |
-| Requirements | Modern browser | Node.js, npm, MongoDB and API credentials |
+## Setup
 
-### Public demo
+1. Clone the repository
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
 
-Open `docs/index.html` or run `python -m http.server 8000 --directory docs` and visit http://localhost:8000. GitHub Pages serves the root of the [gh-pages branch](https://github.com/omushani/Grimoire/tree/gh-pages). Keep it in sync with the contents of `docs/` when publishing changes. The food images are AI-generated illustrations. Favourites are specific to the browser and device.
+3. Create a `.env` file in the root directory with the following variables:
+   ```
+   MONGODB_URI=mongodb://localhost:27017/recipe-finder
+   JWT_SECRET=your-secret-key-here
+   EDAMAM_APP_ID=your-edamam-app-id
+   EDAMAM_APP_KEY=your-edamam-app-key
+   PORT=5000
+   ```
 
-### Full-stack development app
+4. Start the development server:
+   ```bash
+   npm start
+   ```
 
-Run `npm install` from the repository root. Start MongoDB and create a local `.env` file with these settings.
+5. Start the backend server:
+   ```bash
+   npm run server
+   ```
 
-```dotenv
-MONGODB_URI=mongodb://127.0.0.1:27017/recipe-finder
-JWT_SECRET=replace_with_a_long_random_secret
-REACT_APP_SPOONACULAR_API_KEY=your_development_key
-EDAMAM_APP_ID=your_edamam_app_id
-EDAMAM_APP_KEY=your_edamam_app_key
-```
+## API Documentation
 
-Run `npm run server` in one terminal and `npm start` in another. The API defaults to port 5001 and the client to port 3000. Set `REACT_APP_API_URL` to override the client’s default API base of `http://localhost:5001/api`.
+### Authentication
 
-Keep the environment file out of version control. React embeds client environment variables in browser bundles. Move Spoonacular requests behind the backend before deploying the full-stack version with a private key.
+- POST `/api/auth/register` - Register a new user
+- POST `/api/auth/login` - Login user
+
+### Recipes
+
+- GET `/api/recipes/search` - Search recipes with filters
+- GET `/api/recipes/saved` - Get saved recipes
+- POST `/api/recipes/save/:id` - Save a recipe
+- GET `/api/recipes/recent` - Get recently viewed recipes
+- POST `/api/recipes/recent/:id` - Add to recently viewed
+
+## Technologies Used
+
+- React
+- Material-UI
+- Node.js
+- Express
+- MongoDB
+- Edamam API
+- JWT Authentication
+
+## Contributing
+
+1. Fork the repository
+2. Create your feature branch
+3. Commit your changes
+4. Push to the branch
+5. Create a new Pull Request
+
